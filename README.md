@@ -81,6 +81,58 @@ saat service dibuat ulang atau di-deploy ulang. Gunakan database PostgreSQL
 persistent sebelum menyimpan data penting. Pembayaran aplikasi ini hanya simulasi,
 bukan untuk transaksi nyata.
 
+## Deploy ke PythonAnywhere
+
+1. Buat akun di [PythonAnywhere](https://www.pythonanywhere.com/), lalu buka tab
+   **Consoles** dan mulai console Bash.
+2. Clone repository dan instal dependency. Python 3.10+ diperlukan oleh Django
+   5.2; gunakan versi Python yang sama saat membuat virtualenv dan web app.
+
+   ```bash
+   git clone https://github.com/rezajauhari555-code/coffeeshoprezajp.git
+   cd coffeeshoprezajp
+   mkvirtualenv --python=/usr/bin/python3.10 coffeeshop-venv
+   pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py collectstatic --no-input
+   ```
+
+3. Pada tab **Web**, pilih **Add a new web app**, domain akun, lalu **Manual
+   configuration** dan versi Python yang sama dengan virtualenv.
+4. Di bagian **Virtualenv**, isi
+   `/home/YOUR_USERNAME/.virtualenvs/coffeeshop-venv`.
+5. Dari tab **Web**, buka file WSGI yang ditautkan pada bagian **Code**. Ganti
+   isinya dengan konfigurasi berikut. Ganti `YOUR_USERNAME` dan nilai secret
+   key. Buat secret key dengan `python -c "import secrets; print(secrets.token_urlsafe(50))"`
+   di console. File WSGI ini berada di akun hosting, jangan commit secret key
+   ke repository.
+
+   ```python
+   import os
+   import sys
+
+   project_path = "/home/YOUR_USERNAME/coffeeshoprezajp"
+   if project_path not in sys.path:
+       sys.path.insert(0, project_path)
+
+   os.environ["DJANGO_SETTINGS_MODULE"] = "coffee_shop.settings"
+   os.environ["DJANGO_SECRET_KEY"] = "GANTI_DENGAN_SECRET_KEY"
+   os.environ["DJANGO_DEBUG"] = "0"
+   os.environ["ALLOWED_HOSTS"] = "YOUR_USERNAME.pythonanywhere.com"
+
+   from django.core.wsgi import get_wsgi_application
+
+   application = get_wsgi_application()
+   ```
+
+6. Klik **Reload** pada tab **Web**. Buka `https://YOUR_USERNAME.pythonanywhere.com/`.
+
+Static files disajikan oleh WhiteNoise setelah perintah `collectstatic`. Database
+SQLite berada di folder proyek pada akun PythonAnywhere; jangan hapus folder itu
+saat memperbarui kode agar database tetap ada. Untuk memperbarui aplikasi, jalankan
+`git pull` di folder proyek, lalu ulangi `migrate` dan `collectstatic`, dan tekan
+**Reload** pada tab **Web**.
+
 ## Halaman penting
 
 | Halaman | Alamat |
