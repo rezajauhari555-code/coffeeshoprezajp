@@ -1,0 +1,265 @@
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Coffee Shop"
+msgstr "Coffee Shop"
+
+msgid "Buka navigasi"
+msgstr "Open navigation"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Dashboard Chef"
+msgstr "Chef dashboard"
+
+msgid "Dashboard Pramusaji"
+msgstr "Waiter dashboard"
+
+msgid "Halo, %(username)s"
+msgstr "Hello, %(username)s"
+
+msgid "Keranjang"
+msgstr "Basket"
+
+msgid "Logout"
+msgstr "Log out"
+
+msgid "Login"
+msgstr "Log in"
+
+msgid "Daftar"
+msgstr "Sign up"
+
+msgid "Bahasa"
+msgstr "Language"
+
+msgid "Terapkan"
+msgstr "Apply"
+
+msgid "Tutup"
+msgstr "Close"
+
+msgid "Dibuat dengan sepenuh hati"
+msgstr "Made with care"
+
+msgid "Foto dari"
+msgstr "Photos by"
+
+msgid "Menu tersimpan di SQLite"
+msgstr "Menu saved in SQLite"
+
+msgid "KOPI, SANTAI DAN DINIKMATI PELAN-PELAN"
+msgstr "COFFEE, SLOW AND EASY"
+
+msgid "Temukan"
+msgstr "Find your"
+
+msgid "momen ngopi"
+msgstr "coffee moment"
+
+msgid "Temukan racikan favoritmu, dibuat segar untuk menemani obrolan dan hari-hari baik."
+msgstr "Find your favourite blend, made fresh to accompany good conversations and brighter days."
+
+msgid "Lihat menu"
+msgstr "Explore the menu"
+
+msgid "%(count)s racikan pilihan"
+msgid_plural "%(count)s racikan pilihan"
+msgstr[0] "%(count)s selected blend"
+msgstr[1] "%(count)s selected blends"
+
+msgid "Dari espresso sampai minuman non-kopi"
+msgstr "From espresso to non-coffee drinks"
+
+msgid "Interior kedai kopi yang hangat dan nyaman"
+msgstr "A warm, welcoming coffee shop interior"
+
+msgid "Tempat nyaman, kopi yang pas."
+msgstr "A cosy place, a coffee just right."
+
+msgid "PILIHAN DARI BAR KAMI"
+msgstr "FROM OUR COFFEE BAR"
+
+msgid "Yang ingin kamu nikmati?"
+msgstr "What are you in the mood for?"
+
+msgid "Cari yang familiar, atau coba sesuatu yang baru hari ini."
+msgstr "Choose a favourite or try something new today."
+
+msgid "%(count)s menu"
+msgid_plural "%(count)s menu"
+msgstr[0] "%(count)s menu item"
+msgstr[1] "%(count)s menu items"
+
+msgid "Cari menu"
+msgstr "Search the menu"
+
+msgid "Cari kopi atau minuman favorit..."
+msgstr "Search coffee or drinks..."
+
+msgid "Hasil pencarian"
+msgstr "Menu results"
+
+msgid "Dibuat segar"
+msgstr "Made fresh"
+
+msgid "Diracik segar, pas untuk menemani harimu."
+msgstr "Freshly made to suit your day."
+
+msgid "Kurangi jumlah"
+msgstr "Decrease quantity"
+
+msgid "Jumlah %(name)s"
+msgstr "Quantity of %(name)s"
+
+msgid "Tambah jumlah"
+msgstr "Increase quantity"
+
+msgid "Tambahkan ke keranjang"
+msgstr "Add to basket"
+
+msgid "Menambahkan..."
+msgstr "Adding..."
+
+msgid "Login untuk memesan"
+msgstr "Log in to order"
+
+msgid "Menu belum tersedia."
+msgstr "No menu items are available yet."
+
+msgid "Tidak ada menu yang cocok dengan pencarianmu."
+msgstr "No menu items match your search."
+
+msgid "Ringkasan pesanan"
+msgstr "Checkout"
+
+msgid "Hapus"
+msgstr "Remove"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Nomor meja"
+msgstr "Table number"
+
+msgid "Buat pesanan dan lanjut bayar"
+msgstr "Place order and continue to payment"
+
+msgid "Keranjang kosong."
+msgstr "Your basket is empty."
+
+msgid "Kembali ke menu"
+msgstr "Back to menu"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Belum punya akun?"
+msgstr "Don't have an account?"
+
+msgid "Buat akun"
+msgstr "Create an account"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Ulangi password"
+msgstr "Confirm password"
+
+msgid "Sudah punya akun?"
+msgstr "Already have an account?"
+
+msgid "Pembayaran"
+msgstr "Payment"
+
+msgid "Kode pesanan"
+msgstr "Order code"
+
+msgid "Metode pembayaran demo"
+msgstr "Demo payment method"
+
+msgid "Pilih metode"
+msgstr "Choose a method"
+
+msgid "Tunai"
+msgstr "Cash"
+
+msgid "E-Wallet"
+msgstr "E-wallet"
+
+msgid "Catat pembayaran demo"
+msgstr "Record demo payment"
+
+msgid "Pesanan sudah lunas."
+msgstr "This order has been paid."
+
+msgid "Simulasi pembayaran untuk tugas; tidak memproses transaksi nyata."
+msgstr "Classroom payment demo; no real transaction will be processed."
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Meja"
+msgstr "Table"
+
+msgid "Tidak ada item."
+msgstr "No items."
+
+msgid "Belum ada pesanan."
+msgstr "No orders yet."
+
+msgid "Menunggu pembayaran"
+msgstr "Awaiting payment"
+
+msgid "Lunas"
+msgstr "Paid"
+
+msgid "Debit"
+msgstr "Debit card"
+
+msgid "Jumlah harus berupa angka."
+msgstr "Quantity must be a number."
+
+msgid "Jumlah minimal adalah 1."
+msgstr "The minimum quantity is 1."
+
+msgid "Menu ditambahkan ke keranjang."
+msgstr "Menu added to your basket."
+
+msgid "Nomor meja tidak valid."
+msgstr "The table number is invalid."
+
+msgid "Pilih metode pembayaran yang valid."
+msgstr "Choose a valid payment method."
+
+msgid "Pesanan ini sudah dibayar."
+msgstr "This order has already been paid."
+
+msgid "Pembayaran demo berhasil dicatat."
+msgstr "Demo payment recorded successfully."
+
+msgid "Username atau password salah."
+msgstr "The username or password is incorrect."
+
+msgid "Semua kolom wajib diisi."
+msgstr "All fields are required."
+
+msgid "Password tidak sama."
+msgstr "The passwords do not match."
+
+msgid "Username sudah digunakan."
+msgstr "That username is already in use."
+
+msgid "Email sudah digunakan."
+msgstr "That email address is already in use."
+
+msgid "Registrasi berhasil. Silakan login."
+msgstr "Registration successful. Please log in."

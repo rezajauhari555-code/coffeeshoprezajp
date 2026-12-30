@@ -1,0 +1,75 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!doctype html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Coffee Shop" %}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'coffee/css/site.css' %}" rel="stylesheet">
+</head>
+<body class="site-body">
+<nav class="navbar navbar-expand-lg navbar-dark site-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'coffee:home' %}">
+      <span class="brand-mark" aria-hidden="true">C</span> Coffee Shop
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="{% translate 'Buka navigasi' %}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="{% url 'coffee:home' %}">{% translate "Menu" %}</a>
+        {% if user.is_authenticated and user.is_staff %}
+            <a class="nav-link" href="{% url 'coffee:chef_dashboard' %}">{% translate "Dashboard Chef" %}</a>
+            <a class="nav-link" href="{% url 'coffee:pramusaji_dashboard' %}">{% translate "Dashboard Pramusaji" %}</a>
+        {% endif %}
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+      {% if user.is_authenticated %}
+          <span class="navbar-text">{% blocktranslate with username=user.username %}Halo, {{ username }}{% endblocktranslate %}</span>
+        <a class="btn btn-outline-light btn-sm" href="{% url 'coffee:checkout' %}">{% translate "Keranjang" %}</a>
+        <form class="d-inline" method="post" action="{% url 'coffee:logout' %}">
+          {% csrf_token %}
+            <button class="btn btn-coffee btn-sm" type="submit">{% translate "Logout" %}</button>
+        </form>
+      {% else %}
+          <a class="btn btn-outline-light btn-sm" href="{% url 'coffee:login' %}">{% translate "Login" %}</a>
+          <a class="btn btn-coffee btn-sm" href="{% url 'coffee:register' %}">{% translate "Daftar" %}</a>
+      {% endif %}
+      </div>
+      <form class="language-switcher" method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <label class="visually-hidden" for="site-language">{% translate "Bahasa" %}</label>
+        <select id="site-language" class="form-select form-select-sm" name="language">
+          <option value="id" {% if CURRENT_LANGUAGE == "id" %}selected{% endif %}>Bahasa Indonesia</option>
+          <option value="en-gb" {% if CURRENT_LANGUAGE == "en-gb" %}selected{% endif %}>English (UK)</option>
+          <option value="es-ar" {% if CURRENT_LANGUAGE == "es-ar" %}selected{% endif %}>Español (Argentina)</option>
+        </select>
+        <button class="btn btn-coffee btn-sm" type="submit">{% translate "Terapkan" %}</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<main class="container site-main">
+  {% for message in messages %}
+    <div class="alert alert-{% if 'error' in message.tags %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% translate 'Tutup' %}"></button>
+    </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+    <small>{% translate "Coffee Shop" %} <span aria-hidden="true">·</span> {% translate "Dibuat dengan sepenuh hati" %}</small>
+    <small>{% translate "Foto dari" %} <a href="https://unsplash.com/s/photos/cozy-coffee-shop" target="_blank" rel="noopener noreferrer">Unsplash</a> · {% translate "Menu tersimpan di SQLite" %}</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'coffee/js/site.js' %}" defer></script>
+</body>
+</html>

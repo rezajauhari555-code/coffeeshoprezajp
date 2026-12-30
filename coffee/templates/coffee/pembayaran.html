@@ -1,0 +1,29 @@
+{% extends "coffee/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Pembayaran" %} - {% translate "Coffee Shop" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Pembayaran" %}</h1>
+<div class="card">
+  <div class="card-body">
+    <p><strong>{% translate "Kode pesanan" %}:</strong> {{ pesan.kode_pesan }}</p>
+    <p><strong>{% translate "Total" %}:</strong> Rp {{ pesan.total_bayar }}</p>
+    {% if pesan.status_pembayaran == "PENDING" %}
+      <form method="post">
+        {% csrf_token %}
+        <label class="form-label" for="metode">{% translate "Metode pembayaran demo" %}</label>
+        <select id="metode" name="metode" class="form-select mb-3" required>
+          <option value="">{% translate "Pilih metode" %}</option>
+          <option value="Cash">{% translate "Tunai" %}</option>
+          <option value="QRIS">QRIS</option>
+          <option value="Debit">{% translate "Debit" %}</option>
+          <option value="E-Wallet">{% translate "E-Wallet" %}</option>
+        </select>
+        <button class="btn btn-success" type="submit">{% translate "Catat pembayaran demo" %}</button>
+      </form>
+    {% else %}
+      <p class="text-success">{% translate "Pesanan sudah lunas." %}</p>
+    {% endif %}
+    <p class="small text-muted mt-3">{% translate "Simulasi pembayaran untuk tugas; tidak memproses transaksi nyata." %}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "coffee/base.html" %}
+{% load static %}
+{% load i18n %}
+{% block title %}{% translate "Menu" %} - {% translate "Coffee Shop" %}{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <div class="hero-copy">
+    <span class="hero-kicker"><span class="kicker-dot"></span> {% translate "KOPI, SANTAI DAN DINIKMATI PELAN-PELAN" %}</span>
+    <h1>{% translate "Temukan" %}<br><em>{% translate "momen ngopi" %}</em>.</h1>
+    <p>{% translate "Temukan racikan favoritmu, dibuat segar untuk menemani obrolan dan hari-hari baik." %}</p>
+    <a class="btn btn-coffee btn-lg hero-cta" href="#daftar-menu">{% translate "Lihat menu" %} <span aria-hidden="true">→</span></a>
+    <div class="hero-note">
+      <span class="hero-note-mark" aria-hidden="true">✳</span>
+      <span>
+        <strong>{% blocktranslate count count=coffees|length %}{{ count }} racikan pilihan{% plural %}{{ count }} racikan pilihan{% endblocktranslate %}</strong><br>
+        <small>{% translate "Dari espresso sampai minuman non-kopi" %}</small>
+      </span>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&amp;auto=format&amp;fit=crop&amp;q=85&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="{% translate 'Interior kedai kopi yang hangat dan nyaman' %}" fetchpriority="high" data-menu-image>
+    <figcaption><span class="photo-caption-icon" aria-hidden="true">✳</span><span>{% translate "Tempat nyaman, kopi yang pas." %}</span></figcaption>
+  </figure>
+</section>
+
+<section id="daftar-menu" class="menu-section">
+  <div class="menu-heading">
+    <div>
+      <span class="eyebrow">{% translate "PILIHAN DARI BAR KAMI" %}</span>
+      <h2>{% translate "Yang ingin kamu nikmati?" %}</h2>
+      <p class="menu-intro">{% translate "Cari yang familiar, atau coba sesuatu yang baru hari ini." %}</p>
+    </div>
+    <span class="menu-count"><span class="menu-count-dot"></span>{% blocktranslate count count=coffees|length %}{{ count }} menu{% plural %}{{ count }} menu{% endblocktranslate %}</span>
+  </div>
+  <form method="get" class="menu-search" role="search">
+    <label class="visually-hidden" for="menu-search-input">{% translate "Cari menu" %}</label>
+    <span class="search-icon" aria-hidden="true"></span>
+    <input id="menu-search-input" type="search" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="{% translate 'Cari kopi atau minuman favorit...' %}" autocomplete="off" data-menu-search>
+    <button class="btn btn-coffee" type="submit">{% translate "Cari menu" %}</button>
+  </form>
+  <p class="menu-results" aria-live="polite" data-menu-results data-results-prefix="{% translate 'Hasil pencarian' %}"></p>
+  <div class="row g-4 menu-grid" data-menu-grid>
+  {% for coffee in coffees %}
+    <div class="col-sm-6 col-lg-4 menu-card-column" data-menu-card data-menu-name="{{ coffee.name|lower }}">
+      <article class="card menu-card h-100">
+        {% if coffee.image %}
+          <div class="menu-image-wrap">
+            <img src="{{ coffee.image }}" class="menu-image" alt="{{ coffee.name }}" loading="lazy" decoding="async" data-menu-image>
+            <span class="menu-image-label">{% translate "Dibuat segar" %}</span>
+          </div>
+        {% else %}
+          <div class="menu-image-wrap">
+            <div class="menu-art" aria-hidden="true"><span>CS</span></div>
+            <span class="menu-image-label">{% translate "Dibuat segar" %}</span>
+          </div>
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <div class="menu-card-heading">
+            <h3 class="card-title">{{ coffee.name }}</h3>
+            <span class="menu-price">Rp {{ coffee.price|floatformat:0 }}</span>
+          </div>
+          <p class="menu-description">{% translate "Diracik segar, pas untuk menemani harimu." %}</p>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'coffee:add_to_cart' coffee.id %}" class="mt-auto">
+              {% csrf_token %}
+              <div class="d-flex gap-2">
+                <div class="quantity-control">
+                  <button type="button" aria-label="{% translate 'Kurangi jumlah' %}" data-quantity-change="-1">−</button>
+                  <input type="number" name="quantity" value="1" min="1" aria-label="{% blocktranslate with name=coffee.name %}Jumlah {{ name }}{% endblocktranslate %}" required>
+                  <button type="button" aria-label="{% translate 'Tambah jumlah' %}" data-quantity-change="1">+</button>
+                </div>
+                <button class="btn btn-coffee flex-grow-1 add-to-cart" type="submit" data-loading-label="{% translate 'Menambahkan...' %}"><span aria-hidden="true">＋</span> {% translate "Tambahkan ke keranjang" %}</button>
+              </div>
+            </form>
+          {% else %}
+            <a class="btn btn-coffee mt-auto add-to-cart" href="{% url 'coffee:login' %}">{% translate "Login untuk memesan" %} <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  {% empty %}
+    <p class="empty-menu">{% translate "Menu belum tersedia." %}</p>
+  {% endfor %}
+</div>
+  <p class="empty-menu d-none" data-menu-empty>{% translate "Tidak ada menu yang cocok dengan pencarianmu." %}</p>
+</section>
+{% endblock %}

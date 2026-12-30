@@ -1,0 +1,26 @@
+{% extends "coffee/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Dashboard" %} - {% translate "Coffee Shop" %}{% endblock %}
+{% block content %}
+<h1>{{ dashboard_title }}</h1>
+{% for order in orders %}
+  <section class="card mb-3">
+    <div class="card-header d-flex justify-content-between">
+      <strong>{{ order.kode_pesan }}</strong>
+      <span>{% translate "Meja" %} {{ order.nomor_meja }}</span>
+    </div>
+    <div class="card-body">
+      <ul class="mb-2">
+        {% for item in order.items.all %}
+          <li>{{ item.nama }} x {{ item.jumlah_order }}</li>
+        {% empty %}
+          <li>{% translate "Tidak ada item." %}</li>
+        {% endfor %}
+      </ul>
+      <p class="mb-0">{% translate "Total" %}: Rp {{ order.total_bayar }}</p>
+    </div>
+  </section>
+{% empty %}
+  <p>{% translate "Belum ada pesanan." %}</p>
+{% endfor %}
+{% endblock %}
